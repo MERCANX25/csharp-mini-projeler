@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    WebView2 paketi WinForms sürümünün yanında WPF sürümünü de getiriyor. Kullanmadığımız
+    WPF derlemesini çıkarıyoruz; aksi halde WindowsBase sürüm çakışması uyarısı (MSB3277) çıkıyor.
+  -->
+  <Target Name="WebView2WpfCikar" AfterTargets="ResolveLockFileReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+      <RuntimeCopyLocalItems Remove="@(RuntimeCopyLocalItems)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>
